@@ -70,8 +70,8 @@ curl -H "Accept: application/json" -H "Content-type: application/json" 'http://l
           "http://youtube.com/bad_url_2",
           "http://youtube.com/bad_url_3",
           "http://youtube.com/bad_url_4",
-          "http://youtube.com/bad_url_5",
-        ],
+          "http://youtube.com/bad_url_5"
+        ]
       }
     ],
     "entities": [
