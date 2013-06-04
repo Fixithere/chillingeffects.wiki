@@ -18,10 +18,10 @@ Submits a new Notice to the chillingeffects system.
 | ---           | ---      | ---
 | title         | string   | Required
 | subject       | string   |
-| date_received | string   | Any parsable time value
-| source        | string   | How did you receive this notice?
-| category_ids  | [int]    |
-| tag_list      | string   | Comma separated
+| date_received | string   | Any parsable time value, e.g. 2013-05-21
+| source        | string   | How did you receive this notice - mail? online form?
+| category_ids  | [int]    | An array of integers representing category_ids
+| tag_list      | string   | Comma separated tags, spaces are OK. Automatically lowercased.
 | works         | [Work]   |
 | entities      | [Entity] |
 
@@ -30,7 +30,8 @@ Submits a new Notice to the chillingeffects system.
 | Field           | Type     | Description
 | ---             | ---      | ---
 | url             | string   | Required, the url of the original work
-| description     | string   | Description of the work
+| kind            | string   | Book, movie, video, etc.
+| description     | string   | Description of the work, which may include the copyright holder information
 | infringing_urls | [string] | List of urls which infringe on the work
 
 **Entity**
@@ -41,10 +42,13 @@ Submits a new Notice to the chillingeffects system.
 | kind           | string | one of "organization" or "individual"
 | role           | string | one of "recipient" or "submitter"
 | address_line_1 | string |
+| address_line_2 | string |
 | city           | string |
 | state          | string |
-| zip            | string |
-| country_code   | string |
+| country_code   | string | A two-digit ISO country code
+| phone          | string |
+| email          | string |
+| url            | string |
 
 ### Example Request
 
