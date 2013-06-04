@@ -40,7 +40,7 @@ Submits a new Notice to the chillingeffects system.
 | ---            | ---    | ---
 | name           | string | Required
 | kind           | string | one of "organization" or "individual"
-| role           | string | one of "recipient" or "submitter"
+| role           | string | one of "principal", "agent", "recipient", "submitter" or "target". "recipient" and "submitter" are displayed on the chillingeffects website.
 | address_line_1 | string |
 | address_line_2 | string |
 | city           | string |
