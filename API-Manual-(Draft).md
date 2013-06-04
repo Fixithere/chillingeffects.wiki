@@ -1,6 +1,6 @@
 ## Create submission
 
-Submits a new Notice to the chillingeffects system.
+Submits a new Notice to the chillingeffects system via JSON-encoding parameters.
 
 **Method**: `POST`
 
@@ -18,7 +18,7 @@ Submits a new Notice to the chillingeffects system.
 | ---           | ---      | ---
 | title         | string   | Required
 | subject       | string   |
-| date_received | string   | Any parsable time value, e.g. 2013-05-21
+| date_received | string   | Any parsable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
 | source        | string   | How did you receive this notice - mail? online form?
 | category_ids  | [int]    | An array of integers representing category_ids
 | tag_list      | string   | Comma separated tags, spaces are OK. Automatically lowercased.
