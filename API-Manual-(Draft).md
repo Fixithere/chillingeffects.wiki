@@ -56,7 +56,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/submissions/' -d '{
   "submission": {
     "title": "DMCA (Copyright) Complaint to Google",
-    "subject": "Infringement Notfication via Blogger Complaint"
+    "subject": "Infringement Notfication via Blogger Complaint",
     "date_received": "2013-05-23",
     "source": "Online form",
     "category_ids": [19, 27, 556],
