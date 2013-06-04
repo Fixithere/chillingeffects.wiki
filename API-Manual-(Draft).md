@@ -53,7 +53,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 ### Example Request
 
 ```
-curl -H "Accept: application/json" -H "Content-type: application/json" -d '{
+curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/submissions/' -d '{
   "submission": {
     "title": "DMCA (Copyright) Complaint to Google",
     "subject": "Infringement Notfication via Blogger Complaint"
