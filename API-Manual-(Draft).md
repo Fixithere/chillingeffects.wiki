@@ -20,7 +20,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | subject       | string   |
 | date_received | string   | Any parsable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
 | source        | string   | How did you receive this notice - mail? online form?
-| category_ids  | [int]    | An array of integers representing category_ids
+| category_ids  | [int]    | An array of integers representing category ids
 | tag_list      | string   | Comma separated tags, spaces are OK. Automatically lowercased.
 | works         | [Work]   |
 | entities      | [Entity] |
@@ -53,19 +53,19 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 ### Example Request
 
 ```
-{
-  submission: {
-    title: "DMCA (Copyright) Complaint to Google",
-    subject: "Infringement Notfication via Blogger Complaint"
-    date_received: "2013-05-23",
-    source: "Online form",
-    category_ids: [19, 27, 556],
-    tag_list: "movies, disney, youtube",
-    works: [
+curl -H "Accept: application/json" -H "Content-type: application/json" -d '{
+  "submission": {
+    "title": "DMCA (Copyright) Complaint to Google",
+    "subject": "Infringement Notfication via Blogger Complaint"
+    "date_received": "2013-05-23",
+    "source": "Online form",
+    "category_ids": [19, 27, 556],
+    "tag_list": "movies, disney, youtube",
+    "works": [
       {
-        url: "http://disney.com/lion_king.mp4",
-        description: "Lion King Video",
-        infringing_urls: [
+        "url": "http://disney.com/lion_king.mp4",
+        "description": "Lion King Video",
+        "infringing_urls": [
           "http://youtube.com/bad_url_1",
           "http://youtube.com/bad_url_2",
           "http://youtube.com/bad_url_3",
@@ -74,30 +74,30 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
         ],
       }
     ],
-    entities: [
+    "entities": [
       { 
-        name: "Google",
-        kind: "organization",
-        role: "recipient",
-        address_line_1: "1600 Amphitheatre Parkway",
-        city: "Mountain View",
-        state: "CA",
-        zip: "94043",
-        country_code: "US"
+        "name": "Google",
+        "kind": "organization",
+        "role": "recipient",
+        "address_line_1": "1600 Amphitheatre Parkway",
+        "city": "Mountain View",
+        "state": "CA",
+        "zip": "94043",
+        "country_code": "US"
       },
       { 
-        name: "Joe Lawyer",
-        kind: "individual",
-        role: "submitter",
-        address_line_1: "1234 Anystreet St.",
-        city: "Anytown",
-        state: "CA",
-        zip: "94044",
-        country_code: "US"
+        "name": "Joe Lawyer",
+        "kind": "individual",
+        "role": "submitter",
+        "address_line_1": "1234 Anystreet St.",
+        "city": "Anytown",
+        "state": "CA",
+        "zip": "94044",
+        "country_code": "US"
       }
     ]
   }
-}
+}'
 ```
 
 ### Response
