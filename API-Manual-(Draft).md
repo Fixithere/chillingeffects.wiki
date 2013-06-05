@@ -104,14 +104,28 @@ curl -H "Accept: application/json" -H "Content-type: application/json" 'http://l
 }'
 ```
 
-### Response
+### Responses
 
 Successful responses will have HTTP status 201 (Created) and include a `Location:` HTTP header with the location of the created object.
+
+#### Example success response:
+
+**Note:** Unimportant headers have been removed.
+
+```
+> curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/notices/' -d @tmp/curl.json --dump-header - 
+HTTP/1.1 201 Created 
+Location: http://localhost:3000/notices/4
+Content-Type: application/json; charset=utf-8
+Cache-Control: max-age=0, private, must-revalidate
+Date: Wed, 05 Jun 2013 20:43:34 GMT
+Content-Length: 1
+```
 
 Unsuccessful responses will have HTTP status 422 (Bad Request) and include a JSON response enumerating the validation failures. 
 
 #### Example error response:
 ```
-{"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}%                                                                                                                                                             
+{"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}                                                                                                                                                          
 ```
 
