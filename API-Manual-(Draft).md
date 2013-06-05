@@ -10,7 +10,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 
 | Field      | Type       | Notes
 | ---        | ---        | ---
-| submission | Submission | Required
+| notice     | Notice | Required
 
 **Submission**
 
@@ -22,8 +22,8 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | source        | string   | How did you receive this notice - mail? online form?
 | category_ids  | [int]    | An array of integers representing category ids
 | tag_list      | string   | Comma separated tags, spaces are OK. Automatically lowercased.
-| works         | [Work]   |
-| entities      | [Entity] |
+| works_attributes | [Work]   |
+| entity_notice_roles_attributes | [EntityNoticeRole] |
 
 **Work**
 
@@ -32,7 +32,13 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | url             | string   | Required, the url of the original work
 | kind            | string   | Book, movie, video, etc.
 | description     | string   | Description of the work, which may include the copyright holder information
-| infringing_urls | [string] | List of urls which infringe on the work
+| infringing_urls_attributes | [InfringingUrl] | List of urls which infringe on the work
+
+**InfringingUrl**
+
+| Field          | Type     | Description
+| ---            | ---      | ---
+| url            | string   | A Url that infringes upon the Work 
 
 **Entity**
 
