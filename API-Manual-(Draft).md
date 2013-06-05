@@ -12,18 +12,18 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | ---        | ---        | ---
 | notice     | Notice | Required
 
-**Submission**
+**Notice**
 
 | Field                          | Type               | Notes
 | ---                            | ---                | ---
 | title                          | string             | Required
 | subject                        | string             |
-| date_received                  | string             | Any parsable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
+| date_received                  | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
 | source                         | string             | How did you receive this notice - mail? online form?
 | category_ids                   | [int]              | An array of integers representing category ids
 | tag_list                       | string             | Comma separated tags, spaces are OK. Automatically lowercased.
 | works_attributes               | [Work]             | A list of Works
-| entity_notice_roles_attributes | [EntityNoticeRole] | A list of roles an Entity has on this Notice.
+| entity_notice_roles_attributes | [EntityNoticeRole] | A list of EntityNoticeRoles
 
 **Work**
 
@@ -41,6 +41,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | url            | string   | A Url that infringes upon the Work 
 
 **EntityNoticeRole**
+
 | Field             | Type    | Description
 | ---               | ---     | ---
 | name              | string  | The name of the role, one of "principal", "agent", "recipient", "submitter" or "target". "recipient" and "submitter" are displayed on the chillingeffects website.
