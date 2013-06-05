@@ -128,6 +128,5 @@ Unsuccessful responses will have HTTP status 422 (Bad Request) and include a JSO
 
 #### Example:
 ```
-{"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}                                                                                                                                                          
+{"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}
 ```
-
