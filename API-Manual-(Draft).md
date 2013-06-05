@@ -8,13 +8,13 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 
 ### Request
 
-| Field      | Type       | Notes
+| Field      | Type       | Description
 | ---        | ---        | ---
-| notice     | Notice | Required
+| notice     | Notice     | Required
 
 **Notice**
 
-| Field                          | Type               | Notes
+| Field                          | Type               | Description
 | ---                            | ---                | ---
 | title                          | string             | Required
 | subject                        | string             |
@@ -136,7 +136,7 @@ Content-Length: 1
 
 ### Unsuccessful responses
 
-Unsuccessful responses will have HTTP status 422 (Bad Request) and include a JSON response enumerating the validation failures. 
+Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and include a JSON response enumerating the validation failures. 
 
 #### Example:
 ```
