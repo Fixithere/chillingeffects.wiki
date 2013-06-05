@@ -14,24 +14,24 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 
 **Submission**
 
-| Field         | Type     | Notes
-| ---           | ---      | ---
-| title         | string   | Required
-| subject       | string   |
-| date_received | string   | Any parsable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
-| source        | string   | How did you receive this notice - mail? online form?
-| category_ids  | [int]    | An array of integers representing category ids
-| tag_list      | string   | Comma separated tags, spaces are OK. Automatically lowercased.
-| works_attributes | [Work]   |
-| entity_notice_roles_attributes | [EntityNoticeRole] |
+| Field                          | Type               | Notes
+| ---                            | ---                | ---
+| title                          | string             | Required
+| subject                        | string             |
+| date_received                  | string             | Any parsable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
+| source                         | string             | How did you receive this notice - mail? online form?
+| category_ids                   | [int]              | An array of integers representing category ids
+| tag_list                       | string             | Comma separated tags, spaces are OK. Automatically lowercased.
+| works_attributes               | [Work]             | A list of Works
+| entity_notice_roles_attributes | [EntityNoticeRole] | A list of roles an Entity has on this Notice.
 
 **Work**
 
-| Field           | Type     | Description
-| ---             | ---      | ---
-| url             | string   | Required, the url of the original work
-| kind            | string   | Book, movie, video, etc.
-| description     | string   | Description of the work, which may include the copyright holder information
+| Field                      | Type            | Description
+| ---                        | ---             | ---
+| url                        | string          | Required, the url of the original work
+| kind                       | string          | Book, movie, video, etc.
+| description                | string          | Description of the work, which may include the copyright holder information
 | infringing_urls_attributes | [InfringingUrl] | List of urls which infringe on the work
 
 **InfringingUrl**
@@ -40,13 +40,18 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 | ---            | ---      | ---
 | url            | string   | A Url that infringes upon the Work 
 
+**EntityNoticeRole**
+| Field             | Type    | Description
+| ---               | ---     | ---
+| name              | string  | The name of the role, one of "principal", "agent", "recipient", "submitter" or "target". "recipient" and "submitter" are displayed on the chillingeffects website.
+| entity_attributes | Entity  | An entity that has this role on this notice
+
 **Entity**
 
 | Field          | Type   | Description
 | ---            | ---    | ---
 | name           | string | Required
 | kind           | string | one of "organization" or "individual"
-| role           | string | one of "principal", "agent", "recipient", "submitter" or "target". "recipient" and "submitter" are displayed on the chillingeffects website.
 | address_line_1 | string |
 | address_line_2 | string |
 | city           | string |
