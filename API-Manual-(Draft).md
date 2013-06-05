@@ -1,10 +1,10 @@
-## Create submission
+## Create notice
 
 Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 
 **Method**: `POST`
 
-**Endpoint**: `/submissions`
+**Endpoint**: `/notices`
 
 ### Request
 
@@ -53,47 +53,51 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
 ### Example Request
 
 ```
-curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/submissions/' -d '{
-  "submission": {
+curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/notices/' -d '{
+  "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
     "subject": "Infringement Notfication via Blogger Complaint",
     "date_received": "2013-05-23",
     "source": "Online form",
-    "category_ids": [19, 27, 556],
+    "category_ids": [19, 27],
     "tag_list": "movies, disney, youtube",
-    "works": [
+    "works_attributes": [
       {
         "url": "http://disney.com/lion_king.mp4",
         "description": "Lion King Video",
-        "infringing_urls": [
-          "http://youtube.com/bad_url_1",
-          "http://youtube.com/bad_url_2",
-          "http://youtube.com/bad_url_3",
-          "http://youtube.com/bad_url_4",
-          "http://youtube.com/bad_url_5"
+        "infringing_urls_attributes": [
+          { "url": "http://youtube.com/bad_url_1" },
+          { "url": "http://youtube.com/bad_url_2" },
+          { "url": "http://youtube.com/bad_url_3" },
+          { "url": "http://youtube.com/bad_url_4" },
+          { "url": "http://youtube.com/bad_url_5" }
         ]
       }
     ],
-    "entities": [
-      { 
-        "name": "Google",
-        "kind": "organization",
-        "role": "recipient",
-        "address_line_1": "1600 Amphitheatre Parkway",
-        "city": "Mountain View",
-        "state": "CA",
-        "zip": "94043",
-        "country_code": "US"
+    "entity_notice_roles_attributes": [
+      {
+        "name": "recipient",
+        "entity_attributes": {
+          "name": "Google",
+          "kind": "organization",
+          "address_line_1": "1600 Amphitheatre Parkway",
+          "city": "Mountain View",
+          "state": "CA", 
+          "zip": "94043",
+          "country_code": "US"
+        }
       },
-      { 
-        "name": "Joe Lawyer",
-        "kind": "individual",
-        "role": "submitter",
-        "address_line_1": "1234 Anystreet St.",
-        "city": "Anytown",
-        "state": "CA",
-        "zip": "94044",
-        "country_code": "US"
+      {
+        "name": "submitter",
+        "entity_attributes": {
+          "name": "Joe Lawyer",
+          "kind": "individual",
+          "address_line_1": "1234 Anystreet St.",
+          "city": "Anytown",
+          "state": "CA",
+          "zip": "94044",
+          "country_code": "US"
+        }
       }
     ]
   }
@@ -102,20 +106,12 @@ curl -H "Accept: application/json" -H "Content-type: application/json" 'http://l
 
 ### Response
 
-Successful responses will have HTTP status 201 (Created) and include a JSON object as the body with the following attributes:
+Successful responses will have HTTP status 201 (Created) and include a `Location:` HTTP header with the location of the created object.
 
-| Field      | Type   | Description                           |
-| ---        | ---    | ---                                   |
-| notice_id  | int    | The ID of the created Notice          |
-| notice_url | string | An absolute URL to the created Notice |
+Unsuccessful responses will have HTTP status 422 (Bad Request) and include a JSON response enumerating the validation failures. 
 
-Unsuccessful responses will have HTTP status 400 (Bad Request) and include a plain-text response body containing an error message.
-
-### Example Response
-
+#### Example error response:
 ```
-{
-  notice_id: 1,
-  notice_url: "http://chillingeffects.org/notices/1"
-}
+{"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}%                                                                                                                                                             
 ```
+
