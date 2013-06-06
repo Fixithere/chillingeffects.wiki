@@ -1,6 +1,6 @@
 ## Create notice
 
-Submits a new Notice to the chillingeffects system via JSON-encoded parameters.
+Submits a new Notice to the chillingeffects system via JSON-encoded parameters. Authentication is not supported for now.
 
 **Method**: `POST`
 
