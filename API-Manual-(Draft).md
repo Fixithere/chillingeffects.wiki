@@ -1,10 +1,10 @@
 ## Create notice
 
-Submits a new Notice to the chillingeffects system via JSON-encoded parameters. Authentication is not supported for now.
+Submits a new Notice to the chillingeffects system via JSON-encoded parameters. Authentication is not required for now.
 
 **Method**: `POST`
 
-**Endpoint**: `/notices`
+**Endpoint**: `http://chillingeffects.herokuapp.com/notices`
 
 ### Request
 
@@ -65,7 +65,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters. 
 ### Example Request
 
 ```
-curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/notices/' -d '{
+curl -H "Accept: application/json" -H "Content-type: application/json" 'http://chillingeffects.herokuapp.com/notices/' -d '{
   "notice": {
     "title": "DMCA (Copyright) Complaint to Google",
     "subject": "Infringement Notfication via Blogger Complaint",
@@ -125,7 +125,7 @@ Successful responses will have HTTP status 201 (Created) and include a `Location
 **Note:** Unimportant headers have been removed.
 
 ```
-> curl -H "Accept: application/json" -H "Content-type: application/json" 'http://localhost:3000/notices/' -d @tmp/curl.json --dump-header - 
+> curl -H "Accept: application/json" -H "Content-type: application/json" 'http://chillingeffects.herokuapp.com/notices/' -d @tmp/curl.json --dump-header - 
 HTTP/1.1 201 Created 
 Location: http://localhost:3000/notices/4
 Content-Type: application/json; charset=utf-8
@@ -142,3 +142,24 @@ Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and incl
 ```
 {"works":["can't be blank"],"entity_notice_roles":["can't be blank"],"title":["can't be blank"]}
 ```
+
+## Request a notice
+
+**Method**: `GET`
+
+**Endpoint**: `http://chillingeffects.herokuapp.com/notices/<notice id>.json`
+
+Returns a JSON-encoded representation of selected notice attributes.
+
+#### Example Request:
+
+```
+curl http://chillingeffects.herokuapp.com/notices/1.json
+```
+
+#### Example Response:
+
+```
+{"notice":{"id":1,"title":"Lion King on YouTube","body":null,"date_received":"2013-06-05T20:31:44Z","categories":["Anticircumvention (DMCA)","Bookmarks","Chilling Effects"]}}
+```
+ 
