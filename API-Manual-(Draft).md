@@ -149,7 +149,6 @@ Unsuccessful responses will have HTTP status 422 (Unprocessable Entity) and incl
 
 **Endpoint**: `http://chillingeffects.herokuapp.com/notices/<notice id>.json`
 
-Returns a JSON-encoded representation of selected notice attributes.
 
 #### Example Request:
 
@@ -157,9 +156,16 @@ Returns a JSON-encoded representation of selected notice attributes.
 curl http://chillingeffects.herokuapp.com/notices/1.json
 ```
 
-#### Example Response:
+### Successful Responses
+
+Return a JSON-encoded representation of selected notice attributes.
+
+#### Example Successful Response:
 
 ```
 {"notice":{"id":1,"title":"Lion King on YouTube","body":null,"date_received":"2013-06-05T20:31:44Z","categories":["Anticircumvention (DMCA)","Bookmarks","Chilling Effects"]}}
 ```
- 
+
+### Unsuccessful Responses
+
+Return a 404 HTTP status header.
