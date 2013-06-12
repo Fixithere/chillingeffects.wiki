@@ -20,7 +20,7 @@ Submits a new Notice to the chillingeffects system via JSON-encoded parameters. 
 | subject                        | string             |
 | date_received                  | string             | Any parseable time value, e.g. "2013-05-21", "2013-05-21 10:01:01 -04:00"
 | source                         | string             | How did you receive this notice - mail? online form?
-| category_ids                   | [int]              | An array of integers representing category ids
+| category_ids                   | [int]              | An array of integers representing category ids - See **Request a list of Categories** below.
 | tag_list                       | string             | Comma separated tags, spaces are OK. Automatically lowercased.
 | works_attributes               | [Work]             | A list of Works
 | entity_notice_roles_attributes | [EntityNoticeRole] | A list of EntityNoticeRoles
