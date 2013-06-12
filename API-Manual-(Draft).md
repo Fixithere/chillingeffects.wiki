@@ -169,3 +169,51 @@ Return a JSON-encoded representation of selected notice attributes.
 ### Unsuccessful Responses
 
 Return a 404 HTTP status header.
+
+## Request a list of Categories
+
+**Method**: GET
+
+**Endpoint**: `http://chillingeffects.herokuapp.com/categories.json`
+
+```
+curl http://chillingeffects.herokuapp.com/categories.json
+```
+
+### Successful Responses
+
+Return a JSON-encoded array of categories, including the following attributes:
+
+| Field      | Type       | Description
+| ---        | ---        | ---
+| id         | Integer    | The unique ID used for the category_ids array during notice creation.
+| name       | String     | The category name
+| parent_id  | Integer    | The parent category id of this category, or "null" if this is a root category.
+
+#### Example Successful Response:
+
+```
+{
+  categories: [
+    {
+      id: 1,
+      name: "Chilling Effects",
+      parent_id: null
+    },
+    {
+      id: 2,
+      name: "Copyright",
+      parent_id: null
+    },
+    {
+      id: 3,
+      name: "Anticircumvention (DMCA)",
+      parent_id: 2
+    }
+  ]
+}
+```
+
+### Unsuccessful Responses
+
+Undefined.
